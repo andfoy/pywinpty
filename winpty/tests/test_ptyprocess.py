@@ -225,6 +225,14 @@ def test_terminate_force(pty_fixture):
     assert pty.closed
 
 
+def test_terminate_force_while_exiting(pty_fixture):
+    pty = pty_fixture()
+    pty.delayafterterminate = 0
+    pty.terminate(force=True)
+    pty.wait()
+    assert not pty.isalive()
+
+
 def test_terminate_loop(pty_fixture):
     pty = pty_fixture()
     loop = asyncio.SelectorEventLoop()
