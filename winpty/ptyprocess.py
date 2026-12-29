@@ -247,7 +247,11 @@ class PtyProcess(object):
         if not self.isalive():
             return True
         if force:
-            self.kill(signal.SIGTERM)
+            try:
+                self.kill(signal.SIGTERM)
+            except PermissionError:
+                # The process is still exiting after the first kill.
+                pass
             time.sleep(self.delayafterterminate)
             if not self.isalive():
                 return True
